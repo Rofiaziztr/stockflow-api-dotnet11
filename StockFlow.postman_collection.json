@@ -1,0 +1,68 @@
+{
+  "info": {
+    "name": "StockFlow API (.NET 11)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Create Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/Products", "host": ["{{baseUrl}}"], "path": ["api", "Products"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"sku\": \"SKU-001\",\n  \"name\": \"Router MikroTik RB750Gr3\",\n  \"price\": 950000,\n  \"initialStock\": 10,\n  \"minStockLevel\": 3\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Get All Products",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/Products", "host": ["{{baseUrl}}"], "path": ["api", "Products"] }
+      }
+    },
+    {
+      "name": "3. Create Order (VIP Discount & Stock Deduction)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/Orders", "host": ["{{baseUrl}}"], "path": ["api", "Orders"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": 1,\n  \"customerType\": \"VIP\",\n  \"quantity\": 8\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Get Low-Stock Alert (ADO.NET Raw SQL)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/Products/low-stock", "host": ["{{baseUrl}}"], "path": ["api", "Products", "low-stock"] }
+      }
+    },
+    {
+      "name": "5. Restock Product",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": { "raw": "{{baseUrl}}/api/Products/1/restock", "host": ["{{baseUrl}}"], "path": ["api", "Products", "1", "restock"] },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"quantity\": 15,\n  \"notes\": \"Restock rutin supplier\"\n}"
+        }
+      }
+    },
+    {
+      "name": "6. Get Session Metrics (Singleton)",
+      "request": {
+        "method": "GET",
+        "url": { "raw": "{{baseUrl}}/api/Orders/metrics", "host": ["{{baseUrl}}"], "path": ["api", "Orders", "metrics"] }
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5084" }
+  ]
+}
